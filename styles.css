@@ -1,0 +1,392 @@
+/* --- Global Styles --- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* --- Navigation Bar --- */
+nav {
+  background: #4CAF50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+nav h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+nav button {
+  background: #e53935;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+nav button:hover {
+  background: #c62828;
+}
+
+/* --- Dashboard Grid --- */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* Left: welcome, Right: cards */
+  gap: 1rem;
+  width: 95%;
+  margin: 1.5rem auto;
+  height: calc(100vh - 90px); /* Fit to viewport minus nav */
+}
+
+/* --- Left Column: Welcome + Quick Info --- */
+#welcomeCard {
+  background: white;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+#welcomeCard h3 {
+  margin-top: 0;
+  color: #4CAF50;
+}
+
+#welcomeCard p {
+  margin: 0.3rem 0 0.8rem 0;
+}
+
+#welcomeCard ul {
+  padding-left: 20px;
+  margin: 0.3rem 0 0.8rem 0;
+}
+
+#welcomeCard ul li {
+  list-style: disc;
+  margin-bottom: 0.3rem;
+}
+
+/* --- Right Column: Cards --- */
+.dashboard-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  align-content: start;
+}
+
+/* --- Cards --- */
+.card {
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+  color: #4CAF50;
+}
+
+.card button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.card button:hover {
+  background: #43a047;
+}
+
+/* Emergency button styling */
+.card.emergency button {
+  background: #e53935;
+}
+
+.card.emergency button:hover {
+  background: #c62828;
+}
+
+/* --- Expanded Pages --- */
+.expanded-page {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  padding: 30px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.expanded-page form input,
+.expanded-page form textarea {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+/* =========================
+   LOGIN / SIGNUP STYLES
+   ========================= */
+.auth-container {
+  width: 360px;
+  margin: 6% auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.auth-container h1 {
+  margin-bottom: 1.5rem;
+  color: #4CAF50;
+  font-size: 1.8rem;
+}
+
+.auth-container h2 {
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.auth-container input,
+.auth-container select {
+  width: 90%;
+  padding: 0.6rem 0.8rem;
+  margin: 0.5rem 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  transition: border 0.2s;
+}
+
+.auth-container input:focus,
+.auth-container select:focus {
+  border-color: #4CAF50;
+  outline: none;
+}
+
+.auth-container button {
+  width: 95%;
+  padding: 0.7rem 0;
+  margin-top: 1rem;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.auth-container button:hover {
+  background: #43a047;
+  transform: translateY(-2px);
+}
+
+.auth-container p {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.auth-container a {
+  color: #4CAF50;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.auth-container a:hover {
+  color: #388E3C;
+}
+
+#signup-box { display: none; animation: fadeIn 0.4s ease-in-out; }
+#login-box  { animation: fadeIn 0.4s ease-in-out; }
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@media (max-width: 400px) {
+  .auth-container { width: 90%; padding: 1.5rem; }
+  .auth-container input,
+  .auth-container select,
+  .auth-container button { width: 100%; }
+}
+
+/* --- Emergency Alert --- */
+.emergency-alert {
+  background-color: #e53935;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 15px;
+  display: none; /* hidden until triggered in JS */
+}
+
+/* --- Notification Popup --- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#notifBtn {
+  background: white;
+  color: #4CAF50;
+  border: none;
+  font-size: 1.2rem;
+  padding: 6px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#notifBtn:hover {
+  background: #e8f5e9;
+}
+
+.notification-popup {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: #333;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  display: none;
+  z-index: 2000;
+  font-size: 0.9rem;
+  animation: fadeSlide 0.4s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* --- Chatbot Styles --- */
+#chatbotBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  width: 55px;
+  height: 55px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.chatbot-window {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 300px;
+  height: 400px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.chatbot-header {
+  background: #4CAF50;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.chatbot-messages p {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  max-width: 80%;
+}
+
+.bot {
+  background: #f1f1f1;
+  align-self: flex-start;
+}
+
+.user {
+  background: #4CAF50;
+  color: white;
+  align-self: flex-end;
+}
+
+.chatbot-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chatbot-input input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.chatbot-input button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}

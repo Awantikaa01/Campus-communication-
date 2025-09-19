@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Chat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9fafc;
+      color: #333;
+    }
+
+    nav {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav button {
+      background: white;
+      color: #4CAF50;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    main {
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+    }
+
+    section {
+      flex: 1;
+      background: white;
+      border-radius: 6px;
+      padding: 15px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      height: 70vh;
+    }
+
+    h3 {
+      margin-top: 0;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f4f6f9;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .chat-box p {
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 4px;
+      max-width: 80%;
+    }
+
+    .chat-box .me {
+      background: #dcf8c6;
+      align-self: flex-end;
+    }
+
+    .chat-box .other {
+      background: #fff;
+      border: 1px solid #ddd;
+      align-self: flex-start;
+    }
+
+    input, button {
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-row input {
+      flex: 1;
+    }
+
+    .clear-btn {
+      background: red;
+      color: white;
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>💬 Campus Chat</h2>
+    <button onclick="window.location.href='dashboard.html'">⬅ Back to Dashboard</button>
+  </nav>
+
+  <main>
+    <!-- Group Chat -->
+    <section>
+      <h3>
+        👥 Group Chat
+        <button class="clear-btn" onclick="clearGroupChat()">Clear</button>
+      </h3>
+      <div class="chat-box" id="groupChat"></div>
+      <div class="input-row">
+        <input type="text" id="groupInput" placeholder="Type a message...">
+        <button onclick="sendGroupMessage()">Send</button>
+      </div>
+    </section>
+
+    <!-- Chat with Teachers -->
+    <section>
+      <h3>
+        👨‍🏫 Chat with Teachers
+        <button class="clear-btn" onclick="clearTeacherChat()">Clear</button>
+      </h3>
+      <div class="chat-box" id="teacherChat"></div>
+      <div class="input-row">
+        <input type="text" id="teacherInput" placeholder="Ask teacher something...">
+        <button onclick="sendTeacherMessage()">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  // Get current user info
+  const currentUserData = JSON.parse(localStorage.getItem("currentUser")) || { name: "Guest" };
+  const currentUser = currentUserData.name;
+
+  let groupMessages = JSON.parse(localStorage.getItem("groupMessages")) || [];
+  let teacherMessages = JSON.parse(localStorage.getItem("teacherMessages")) || [];
+
+  function renderChat() {
+    const groupBox = document.getElementById("groupChat");
+    groupBox.innerHTML = "";
+    groupMessages.forEach((msg, index) => {
+      const wrapper = document.createElement("div");
+      wrapper.style.display = "flex";
+      wrapper.style.alignItems = "center";
+
+      const p = document.createElement("p");
+      p.textContent = `${msg.user}: ${msg.text}`;
+      p.className = msg.user === currentUser ? "me" : "other";
+
+      if (msg.user === currentUser) {
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "DELETE";
+        delBtn.style.marginLeft = "8px";
+        delBtn.onclick = () => {
+          groupMessages.splice(index, 1);
+          localStorage.setItem("groupMessages", JSON.stringify(groupMessages));
+          renderChat();
+        };
+        wrapper.appendChild(p);
+        wrapper.appendChild(delBtn);
+      } else {
+        wrapper.appendChild(p);
+      }
+
+      groupBox.appendChild(wrapper);
+    });
+
+    const teacherBox = document.getElementById("teacherChat");
+    teacherBox.innerHTML = "";
+    teacherMessages.forEach((msg, index) => {
+      const wrapper = document.createElement("div");
+      wrapper.style.display = "flex";
+      wrapper.style.alignItems = "center";
+
+      const p = document.createElement("p");
+      p.textContent = `${msg.user}: ${msg.text}`;
+      p.className = msg.user === currentUser ? "me" : "other";
+
+      if (msg.user === currentUser) {
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "DELETE";
+        delBtn.style.marginLeft = "8px";
+        delBtn.onclick = () => {
+          teacherMessages.splice(index, 1);
+          localStorage.setItem("teacherMessages", JSON.stringify(teacherMessages));
+          renderChat();
+        };
+        wrapper.appendChild(p);
+        wrapper.appendChild(delBtn);
+      } else {
+        wrapper.appendChild(p);
+      }
+
+      teacherBox.appendChild(wrapper);
+    });
+  }
+
+  function sendGroupMessage() {
+    const input = document.getElementById("groupInput");
+    if (input.value.trim() === "") return;
+    groupMessages.push({ user: currentUser, text: input.value });
+    localStorage.setItem("groupMessages", JSON.stringify(groupMessages));
+    input.value = "";
+    renderChat();
+  }
+
+  function sendTeacherMessage() {
+    const input = document.getElementById("teacherInput");
+    if (input.value.trim() === "") return;
+    teacherMessages.push({ user: currentUser, text: input.value });
+    localStorage.setItem("teacherMessages", JSON.stringify(teacherMessages));
+    input.value = "";
+    renderChat();
+  }
+
+  // ✅ New clear functions
+  function clearGroupChat() {
+    if (confirm("Clear all group messages?")) {
+      groupMessages = [];
+      localStorage.removeItem("groupMessages");
+      renderChat();
+    }
+  }
+
+  function clearTeacherChat() {
+    if (confirm("Clear all teacher messages?")) {
+      teacherMessages = [];
+      localStorage.removeItem("teacherMessages");
+      renderChat();
+    }
+  }
+
+  renderChat();
+  </script>
+</body>
+</html>

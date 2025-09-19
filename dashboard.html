@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+  <h2>Campus App "HARIDWAR UNIVERSITY"</h2>
+  <div class="nav-actions">
+    <button id="notifBtn">🔔</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- Notification Popup -->
+<div id="notificationPopup" class="notification-popup"></div>
+
+
+  <div class="dashboard">
+    <section class="card" id="welcomeCard">
+      <h3>👤 Welcome, <span id="userName"></span></h3>
+      <p><b>Department:</b> <span id="userDept"></span> | 
+         <b>Year:</b> <span id="userYear"></span> | 
+         <b>Course:</b> <span id="userCourse"></span></p>
+
+      <div id="quickEvents">
+        <h4>📅 Upcoming Events</h4>
+        <ul id="eventPreview"></ul>
+        <button onclick="window.location.href='events.html'">View All Events</button>
+      </div>
+
+      <div id="quickNotices">
+        <h4>📢 Latest Notices</h4>
+        <ul id="noticePreview"></ul>
+        <button onclick="window.location.href='notices.html'">View All Notices</button>
+      </div>
+      
+      <p id="emergencyMessage" class="emergency-alert"></p>
+    </section>
+
+    <div class="dashboard-links">
+      <section class="card">
+        <h3>📅 Events</h3>
+        <button onclick="window.location.href='events.html'">➕ Add / View All</button>
+      </section>
+
+      <section class="card">
+        <h3>📢 Notices & Teacher Info</h3>
+        <button onclick="window.location.href='notices.html'">➕ Add / View All</button>
+      </section>
+
+      <section class="card">
+        <h3>💬 Chat</h3>
+        <button onclick="window.location.href='chat.html'">Open Chat</button>
+      </section>
+
+      <section class="card">
+        <h3>✅ To-Do / Planner</h3>
+        <button onclick="window.location.href='todo.html'">Open Planner</button>
+      </section>
+
+      <section class="card">
+        <h3>📚 Academics</h3>
+        <button onclick="window.location.href='academic.html'">Open</button>
+      </section>
+
+
+      <section class="card emergency">
+        <h3>🚨 Emergency</h3>
+        <button class="danger" onclick="showEmergency()">Emergency Help</button>
+      </section>
+    </div>
+  </div>
+  <!-- Floating Chatbot Button -->
+<button id="chatbotBtn">💬</button>
+
+<!-- Chatbot Window -->
+<div id="chatbotWindow" class="chatbot-window">
+  <div class="chatbot-header">
+    <span>Campus Chatbot</span>
+    <button id="closeBot">✖</button>
+  </div>
+  <div class="chatbot-messages" id="chatbotMessages"></div>
+  <div class="chatbot-input">
+    <input type="text" id="chatInput" placeholder="Ask me something...">
+    <button id="sendChat">Send</button>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

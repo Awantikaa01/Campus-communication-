@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Communication App - Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Campus Communication App</h1>
+
+    <!-- Login Box -->
+    <div id="login-box" style="display:block;">
+      <h2>Login</h2>
+      <input type="text" id="loginUser" placeholder="Username">
+      <input type="password" id="loginPass" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p>Don’t have an account? 
+        <a href="#" onclick="toggleSignup()">Sign Up</a>
+      </p>
+    </div>
+
+    <!-- Signup Box -->
+    <div id="signup-box" style="display:none;">
+      <h2>Sign Up</h2>
+      <input type="text" id="signupName" placeholder="Full Name">
+      <input type="text" id="signupUser" placeholder="Username">
+      <input type="password" id="signupPass" placeholder="Password">
+      
+      <select id="signupRole">
+        <option value="">Select Role</option>
+        <option value="Student">Student</option>
+        <option value="Teacher">Teacher</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <select id="signupCourse">
+         <option value="">Select Course</option>
+         <option value="B.Tech">B.Tech</option>
+         <option value="M.Tech">M.Tech</option>
+         <option value="Diploma">Diploma</option>
+         <option value="PhD">PhD</option>
+      </select>
+
+      <select id="signupDept">
+        <option value="">Select Department</option>
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="IT">IT</option>
+        <option value="ME">Mechanical</option>
+        <option value="CE">Civil</option>
+      </select>
+
+      <select id="signupYear">
+         <option value="">Select Year</option>
+         <option value="1st Year">1st Year</option>
+         <option value="2nd Year">2nd Year</option>
+         <option value="3rd Year">3rd Year</option>
+         <option value="4th Year">4th Year</option>
+      </select>
+
+      <button onclick="signup()">Sign Up</button>
+      <p>Already registered? 
+        <a href="#" onclick="toggleSignup()">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+  
+
+</body>
+</html>

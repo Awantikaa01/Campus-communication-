@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Events</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    nav {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav button {
+      background: white;
+      color: #4CAF50;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    form input, form button {
+      display: block;
+     
+      margin: 8px 0;
+      padding: 10px;
+    }
+
+     /* Add a new rule to group inputs and make them flexible */
+    .form-group {
+      display: flex;
+      gap: 10px; /* Adds space between the inputs */
+      flex-wrap: wrap; /* Allows inputs to wrap on smaller screens */
+    }
+
+    /* Set a flexible width for the inputs inside the form group */
+    .form-group input {
+        flex: 1; /* Each input takes up an equal amount of space */
+    }
+
+    form button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: white;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .delete-btn {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #fff;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+  </style>
+</head>
+<body>
+  <nav>
+    <h2><span>📅 Campus Events</span></h2>
+    <button onclick="window.location.href='dashboard.html'">⬅ Back to Dashboard</button>
+  </nav>
+
+  <main>
+    <section>
+      <h3>Add New Event</h3>
+      <form id="eventForm">
+        
+        <div class="form-group">  <input type="text" id="eventTitle" placeholder="Event Title" required>
+
+           <input type="text" id="eventDept" placeholder="Department (e.g. CSE)" required>
+           <input type="date" id="eventDate" required></div>
+        <button type="submit">Add Event</button>
+      </form>
+    </section>
+
+    <section>
+      <h3>All Events</h3>
+      <ul id="allEvents"></ul>
+    </section>
+  </main>
+
+ <script>
+    let events = JSON.parse(localStorage.getItem("events")) || [];
+
+    function renderEvents() {
+        const allEventList = document.getElementById("allEvents");
+        allEventList.innerHTML = "";
+        // You need to pass the index to the forEach loop
+        events.forEach((e, index) => {
+            const li = document.createElement("li");
+            // Use innerHTML to correctly add both the text and the button
+            li.innerHTML = `
+                <span>[${e.dept}] ${e.title} – ${e.date}</span>
+                <button class="delete-btn" onclick="deleteEvent(${index})">Delete</button>
+            `;
+            allEventList.appendChild(li);
+        });
+    }
+
+    function deleteEvent(index) {
+        // Remove the event at the specified index
+        events.splice(index, 1);
+        
+        // Update localStorage
+        localStorage.setItem("events", JSON.stringify(events));
+        
+        // Re-render the events list
+        renderEvents();
+    }
+
+    document.getElementById("eventForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const title = document.getElementById("eventTitle").value;
+        const dept = document.getElementById("eventDept").value;
+        const date = document.getElementById("eventDate").value;
+
+        events.push({ title, dept, date });
+        localStorage.setItem("events", JSON.stringify(events));
+
+        document.getElementById("eventTitle").value = "";
+        document.getElementById("eventDept").value = "";
+        document.getElementById("eventDate").value = "";
+
+        renderEvents();
+    });
+
+    renderEvents();
+</script>
+
+  
+</body>
+</html>

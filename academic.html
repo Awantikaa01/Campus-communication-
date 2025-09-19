@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Academics - Campus App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+    nav {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav button {
+      background: white;
+      color: #4CAF50;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+    section {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #4CAF50;
+    }
+    input, textarea, select {
+      width: 95%;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button.save {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin: 5px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: center;
+    }
+    th {
+      background: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>📚 Academics</h2>
+    <button onclick="window.location.href='dashboard.html'">⬅ Back</button>
+  </nav>
+
+  <main>
+    <!-- Timetable -->
+    <section>
+      <h2>📖 Timetable</h2>
+      <form onsubmit="addClass(event)">
+        <input type="text" id="day" placeholder="Day (e.g. Monday)" required>
+        <input type="text" id="subject" placeholder="Subject" required>
+        <input type="text" id="time" placeholder="Time (e.g. 10-11AM)" required>
+        <button class="save" type="submit">Add Class</button>
+      </form>
+      <ul id="timetableList"></ul>
+    </section>
+
+    <!-- Assignments -->
+    <section>
+      <h2>📝 Assignments</h2>
+      <form onsubmit="addAssignment(event)">
+        <input type="text" id="assignTitle" placeholder="Title" required>
+        <textarea id="assignDesc" placeholder="Description"></textarea>
+        <button class="save" type="submit">Add Assignment</button>
+      </form>
+      <ul id="assignmentList"></ul>
+    </section>
+
+    <!-- Grades -->
+    <section>
+      <h2>📊 Grades</h2>
+      <form onsubmit="addGrade(event)">
+        <input type="text" id="gradeSubject" placeholder="Subject" required>
+        <input type="number" id="gradeMarks" placeholder="Marks" required>
+        <button class="save" type="submit">Add Grade</button>
+      </form>
+      <table>
+        <thead>
+          <tr><th>Subject</th><th>Marks</th></tr>
+        </thead>
+        <tbody id="gradeTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    // Timetable
+    let timetable = JSON.parse(localStorage.getItem("timetable")) || [];
+    function renderTimetable() {
+      const list = document.getElementById("timetableList");
+      list.innerHTML = "";
+      timetable.forEach((c, i) => {
+        const li = document.createElement("li");
+        li.textContent = `${c.day} - ${c.subject} (${c.time})`;
+        list.appendChild(li);
+      });
+      localStorage.setItem("timetable", JSON.stringify(timetable));
+    }
+    function addClass(e) {
+      e.preventDefault();
+      timetable.push({
+        day: document.getElementById("day").value,
+        subject: document.getElementById("subject").value,
+        time: document.getElementById("time").value
+      });
+      e.target.reset();
+      renderTimetable();
+    }
+
+    // Assignments
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+    function renderAssignments() {
+      const list = document.getElementById("assignmentList");
+      list.innerHTML = "";
+      assignments.forEach((a, i) => {
+        const li = document.createElement("li");
+        li.textContent = `${a.title} - ${a.desc}`;
+        list.appendChild(li);
+      });
+      localStorage.setItem("assignments", JSON.stringify(assignments));
+    }
+    function addAssignment(e) {
+      e.preventDefault();
+      assignments.push({
+        title: document.getElementById("assignTitle").value,
+        desc: document.getElementById("assignDesc").value
+      });
+      e.target.reset();
+      renderAssignments();
+    }
+
+    // Grades
+    let grades = JSON.parse(localStorage.getItem("grades")) || [];
+    function renderGrades() {
+      const table = document.getElementById("gradeTable");
+      table.innerHTML = "";
+      grades.forEach((g, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${g.subject}</td><td>${g.marks}</td>`;
+        table.appendChild(row);
+      });
+      localStorage.setItem("grades", JSON.stringify(grades));
+    }
+    function addGrade(e) {
+      e.preventDefault();
+      grades.push({
+        subject: document.getElementById("gradeSubject").value,
+        marks: document.getElementById("gradeMarks").value
+      });
+      e.target.reset();
+      renderGrades();
+    }
+
+    // Initial render
+    renderTimetable();
+    renderAssignments();
+    renderGrades();
+  </script>
+</body>
+</html>

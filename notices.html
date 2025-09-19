@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Notices & Teacher Info</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f9fafc;
+            color: #333;
+        }
+
+        nav {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav button {
+            background: white;
+            color: #4CAF50;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        main {
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        section {
+            flex: 1;
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2, h3 {
+            margin-top: 0;
+        }
+        
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        form input, form select, form button {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            overflow-y: auto;
+        }
+
+        li {
+            background: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>📢 Campus Notices & Teacher Info</h2>
+        <button onclick="window.location.href='dashboard.html'">⬅ Back to Dashboard</button>
+    </nav>
+
+    <main>
+        <section>
+            <h3>Add New Notice</h3>
+            <form id="noticeForm" onsubmit="event.preventDefault(); addNotice();">
+                <input type="text" id="noticeInput" placeholder="Write a new notice" style="flex:1;" required>
+                <button type="submit">Add</button>
+            </form>
+            <h3>All Notices</h3>
+            <ul id="noticeList"></ul>
+        </section>
+
+        <section>
+            <h3>Add Teacher Info</h3>
+            <form id="infoForm" onsubmit="event.preventDefault(); addTeacherInfo();">
+                <input type="text" id="infoInput" placeholder="Enter info text" style="flex:1;" required>
+                <select id="deptInput">
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="IT">IT</option>
+                    <option value="ME">Mechanical</option>
+                    <option value="CE">Civil</option>
+                </select>
+                <button type="submit">Add</button>
+            </form>
+            <h3>All Teacher Info</h3>
+            <ul id="infoList"></ul>
+        </section>
+    </main>
+
+    <script>
+        let notices = JSON.parse(localStorage.getItem("notices")) || [];
+        let teacherInfo = JSON.parse(localStorage.getItem("teacherInfo")) || [];
+
+        function renderNotices() {
+            const list = document.getElementById("noticeList");
+            list.innerHTML = "";
+            notices.forEach((n, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <span>${n}</span>
+                    <button class="delete-btn" onclick="deleteNotice(${index})">Delete</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function renderTeacherInfo() {
+            const list = document.getElementById("infoList");
+            list.innerHTML = "";
+            teacherInfo.forEach((info, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <span><strong>[${info.dept}]</strong> ${info.text}</span>
+                    <button class="delete-btn" onclick="deleteTeacherInfo(${index})">Delete</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function deleteNotice(index) {
+            notices.splice(index, 1);
+            localStorage.setItem("notices", JSON.stringify(notices));
+            renderNotices();
+        }
+
+        function deleteTeacherInfo(index) {
+            teacherInfo.splice(index, 1);
+            localStorage.setItem("teacherInfo", JSON.stringify(teacherInfo));
+            renderTeacherInfo();
+        }
+
+        function addNotice() {
+            const input = document.getElementById("noticeInput");
+            if (!input.value.trim()) return;
+            notices.push(input.value.trim());
+            localStorage.setItem("notices", JSON.stringify(notices));
+            input.value = "";
+            renderNotices();
+        }
+
+        function addTeacherInfo() {
+            const text = document.getElementById("infoInput").value.trim();
+            const dept = document.getElementById("deptInput").value;
+            if (!text) return;
+            teacherInfo.push({ dept, text });
+            localStorage.setItem("teacherInfo", JSON.stringify(teacherInfo));
+            document.getElementById("infoInput").value = "";
+            renderTeacherInfo();
+        }
+
+        renderNotices();
+        renderTeacherInfo();
+    </script>
+</body>
+</html>
